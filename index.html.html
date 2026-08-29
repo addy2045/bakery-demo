@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maplewood Sourdough — Small-batch Bakery</title>
+<style>
+  :root {
+    --flour: #FBF6EE;
+    --crust: #7A3E1D;
+    --crumb: #3A2418;
+    --wheat: #C68B3A;
+    --oven: #2E1A10;
+    --sesame: #D9C9A8;
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--flour);
+    color: var(--crumb);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6%;
+    border-bottom: 1px solid var(--sesame);
+  }
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--oven);
+    letter-spacing: 0.5px;
+  }
+  nav a { margin-left: 32px; font-size: 0.95rem; color: var(--crust); }
+  nav a:hover { text-decoration: underline; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 80px 6%;
+    gap: 40px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    color: var(--oven);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--crust);
+    max-width: 480px;
+    margin-bottom: 32px;
+  }
+  .cta {
+    display: inline-block;
+    background: var(--crust);
+    color: var(--flour);
+    padding: 14px 30px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.2s ease;
+  }
+  .cta:hover { background: var(--oven); }
+
+  .hero-visual {
+    background: linear-gradient(135deg, var(--wheat), var(--crust));
+    border-radius: 12px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--flour);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    color: var(--wheat);
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  section { padding: 70px 6%; }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    color: var(--oven);
+    margin-bottom: 12px;
+  }
+  .section-sub { color: var(--crust); margin-bottom: 44px; max-width: 560px; }
+
+  .products {
+    background: var(--oven);
+    color: var(--flour);
+  }
+  .products .section-title, .products .eyebrow { color: var(--flour); }
+  .products .section-sub { color: var(--sesame); }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .product-card {
+    background: rgba(251,246,238,0.06);
+    border: 1px solid rgba(251,246,238,0.15);
+    border-radius: 8px;
+    padding: 26px;
+  }
+  .product-card h3 { font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 8px; }
+  .product-card .price { color: var(--wheat); font-weight: 700; margin-top: 14px; display: block; }
+
+  .about {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .about-visual {
+    background: var(--sesame);
+    border-radius: 12px;
+    aspect-ratio: 1;
+  }
+
+  .contact {
+    background: var(--sesame);
+  }
+  form { max-width: 520px; display: flex; flex-direction: column; gap: 16px; }
+  label { font-size: 0.9rem; font-weight: 600; color: var(--crumb); }
+  input, textarea {
+    padding: 12px 14px;
+    border: 1px solid var(--crust);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    background: var(--flour);
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  button {
+    background: var(--crust);
+    color: var(--flour);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    width: fit-content;
+  }
+  button:hover { background: var(--oven); }
+
+  footer {
+    text-align: center;
+    padding: 30px 6%;
+    font-size: 0.85rem;
+    color: var(--crust);
+    border-top: 1px solid var(--sesame);
+  }
+
+  @media (max-width: 720px) {
+    .hero, .about { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Maplewood Sourdough</div>
+  <nav>
+    <a href="#products">Menu</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">Baked fresh every morning</span>
+    <h1>Real sourdough, from a real neighborhood oven.</h1>
+    <p>No shortcuts, no additives — just flour, water, salt, and a 12-year-old starter. Order ahead or stop by before we sell out.</p>
+    <a href="#contact" class="cta">Reserve today's bake</a>
+  </div>
+  <div class="hero-visual">Fresh loaf photo goes here</div>
+</section>
+
+<section class="products" id="products">
+  <span class="eyebrow">This week's menu</span>
+  <h2 class="section-title">What's in the oven</h2>
+  <p class="section-sub">A short, rotating menu so everything is baked fresh, never held over.</p>
+  <div class="product-grid">
+    <div class="product-card">
+      <h3>Classic Sourdough</h3>
+      <p>Crackling crust, open crumb, 24-hour ferment.</p>
+      <span class="price">$8</span>
+    </div>
+    <div class="product-card">
+      <h3>Rosemary Sea Salt</h3>
+      <p>Folded with fresh rosemary and flaky salt.</p>
+      <span class="price">$9</span>
+    </div>
+    <div class="product-card">
+      <h3>Cinnamon Raisin</h3>
+      <p>Slow-proofed with Ceylon cinnamon and plump raisins.</p>
+      <span class="price">$9</span>
+    </div>
+    <div class="product-card">
+      <h3>Morning Croissant</h3>
+      <p>Laminated by hand, baked in small batches.</p>
+      <span class="price">$4.50</span>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual"></div>
+  <div>
+    <span class="eyebrow">Our story</span>
+    <h2 class="section-title">Started in a home kitchen, 2018</h2>
+    <p class="section-sub">Maplewood Sourdough began as weekend loaves for neighbors and grew into a small storefront bakery. We still bake in small batches, still keep the same starter, and still believe the best bread takes time.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="eyebrow">Get in touch</span>
+  <h2 class="section-title">Reserve a loaf</h2>
+  <p class="section-sub">Tell us what you'd like and when you'll stop by — we'll set it aside.</p>
+  <form onsubmit="event.preventDefault(); alert('Thanks! This is a demo form — a real one would email the bakery.');">
+    <div>
+      <label for="name">Name</label><br>
+      <input type="text" id="name" placeholder="Your name" required>
+    </div>
+    <div>
+      <label for="email">Email</label><br>
+      <input type="email" id="email" placeholder="you@example.com" required>
+    </div>
+    <div>
+      <label for="message">What would you like?</label><br>
+      <textarea id="message" placeholder="e.g. 2 classic sourdough, pickup Saturday morning"></textarea>
+    </div>
+    <button type="submit">Send request</button>
+  </form>
+</section>
+
+<footer>
+  &copy; 2026 Maplewood Sourdough. This is a demo site built to show what an AI-generated small business site looks like.
+</footer>
+
+</body>
+</html>
